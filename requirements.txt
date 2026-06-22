@@ -1,0 +1,5 @@
+# AspectForge has no required third-party packages — it runs on the Python
+# standard library (tkinter) plus the external FFmpeg/FFprobe binaries.
+#
+# Optional: drag-and-drop file loading.
+tkinterdnd2>=0.3.0
