@@ -4,7 +4,23 @@ A dark-themed FFmpeg front-end for correcting stretched or squeezed video — in
 
 AspectForge fixes videos that display with the wrong aspect ratio. It can rewrite the container's aspect-ratio metadata (instant and lossless) or rebuild the frame with FFmpeg (pad with black bars, crop the edges, or stretch the pixels). It processes whole folders at once, previews first frames and chapter lists, and includes chapter inspection and stripping tools — all behind a keyboard-friendly desktop interface.
 
-> Single-file Python app. No build step, no packaging required — just run `aspectforge.py`.
+> Single-file Python app. No build step, no packaging required — just run `aspectforge.py`. Prefer a one-click binary? See [Download](#download).
+
+## Download
+
+Pre-built, self-contained binaries for each OS are attached to the latest
+[**GitHub Release**](https://github.com/oracularowl/aspectforge/releases/latest):
+
+| OS | File | How to run |
+| --- | --- | --- |
+| Windows | `AspectForge-windows.exe` | Double-click. SmartScreen may warn on first run — choose **More info → Run anyway**. |
+| macOS | `AspectForge-macos.zip` | Unzip, then right-click `AspectForge.app` → **Open** (the app is unsigned, so the first launch needs this to bypass Gatekeeper). |
+| Linux | `AspectForge-linux` | `chmod +x AspectForge-linux` then `./AspectForge-linux`. |
+
+These bundle Python and the GUI, so **Python is not required**. They do **not**
+bundle FFmpeg — you still need `ffmpeg` and `ffprobe` installed and on your
+`PATH` (see [Requirements](#requirements)). Drag-and-drop is available when
+running from source; the binaries work without it.
 
 ## Features
 
@@ -73,22 +89,4 @@ Double-click a finished file to open it; double-click a chapter to play it; righ
 
 ## How it works
 
-AspectForge probes each file with `ffprobe` to read its real resolution, pixel aspect ratio, codec, frame rate, audio streams, and chapters. The metadata fix simply rewrites the aspect tag in the container. Re-encode modes build an FFmpeg filter chain to pad, crop, or scale to the target ratio (keeping dimensions even for codec compatibility), then run FFmpeg while parsing its progress output to drive the progress bars. All work happens on a background thread so the UI stays responsive, and cancelling cleanly terminates the FFmpeg process (including its process group on POSIX).
-
-## Project layout
-
-```
-aspectforge.py     The application (single file)
-requirements.txt   Optional drag-and-drop dependency
-CHANGELOG.md       Release history
-LICENSE            MIT
-archive/           Earlier development versions (not part of the app)
-```
-
-## License
-
-Released under the [MIT License](LICENSE).
-
-## Acknowledgements
-
-Built on [FFmpeg](https://ffmpeg.org/), the engine doing all the heavy lifting.
+AspectForge probes each file with `ffprobe` to read 

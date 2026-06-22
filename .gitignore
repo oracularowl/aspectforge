@@ -3,9 +3,14 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .eggs/
+
+# PyInstaller build output
 build/
 dist/
 *.spec
+AspectForge-windows.exe
+AspectForge-macos.zip
+AspectForge-linux
 
 # Virtual environments
 .venv/
@@ -15,12 +20,4 @@ env/
 # App preferences (written to the user's home directory at runtime)
 .aspectforge_prefs.json
 
-# Earlier development snapshots — kept locally, not published
-archive/
-
-# Editor / OS cruft
-.vscode/
-.idea/
-*.swp
-.DS_Store
-Thumbs.db
+# Earlier development snapshots — kept loc

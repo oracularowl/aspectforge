@@ -1,0 +1,76 @@
+name: Build binaries
+
+# Builds self-contained AspectForge binaries on Windows, macOS, and Linux.
+# - On every push to a v* tag (e.g. v1.0.0) the binaries are attached to a
+#   GitHub Release for that tag.
+# - Can also be run manually from the Actions tab (workflow_dispatch); the
+#   binaries are then available as downloadable workflow artifacts.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: AspectForge-windows.exe
+          - os: macos-latest
+            asset: AspectForge-macos.zip
+          - os: ubuntu-latest
+            asset: AspectForge-linux
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Tk runtime (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: Build binary
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            pyinstaller --onefile --windowed --name AspectForge aspectforge.py
+            cp dist/AspectForge.exe AspectForge-windows.exe
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            pyinstaller --onefile --windowed --name AspectForge aspectforge.py
+            cd dist && zip -r ../AspectForge-macos.zip AspectForge.app
+          else
+            pyinstaller --onefile --name AspectForge aspectforge.py
+            cp dist/AspectForge AspectForge-linux
+          fi
+
+      - name: Upload as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}
+          fail_on_unmatched_files: true

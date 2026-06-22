@@ -23,6 +23,8 @@ release. The sections below preserve the history of how the tool grew.
   sortable lists, persistent settings, and keyboard shortcuts.
 - Cross-platform tool discovery (script directory, `PATH`, PyInstaller bundles,
   and the Windows App Paths registry).
+- Pre-built, self-contained binaries for Windows, macOS, and Linux, produced by
+  a GitHub Actions workflow and attached to each tagged release.
 
 ### Development history
 
@@ -59,7 +61,4 @@ settings persistence; frame-rate probing; zebra-striped file list.
 tooltips; audio-stream info; remembered directories; keyboard shortcuts; numerous
 filter and path-resolution fixes.
 
-**1.0–1.3** — Original single-file aspect-ratio fixer: metadata DAR/SAR fixes plus
-pad / crop / stretch re-encode modes and a basic theme.
-
-[1.0.0]: https://github.com/
+**1.0–1.3** — Original s
